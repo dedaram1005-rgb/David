@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mis 15 Años - Naomy</title>
+
+<!-- 🌸 Estilos -->
+<style>
+body {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  background-image: url(https://imgur.com/a/9OCyC2r);
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  color: #2c2c2c;
+  scroll-behavior: smooth;
+}
+
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: brightness(0.95);
+  text-align: center;
+  padding: 3rem 1.5rem;
+}
+
+h1, h2 {
+  color: #1b2b3b;
+  text-shadow: 0 0 8px rgba(255,255,255,0.8);
+}
+h1 {
+  font-size: 3rem;
+  color: #ffffff;
+  text-shadow: 0 0 15px #bfa85c;
+}
+p {
+  font-size: 1.2rem;
+  max-width: 600px;
+  color: #333;
+}
+
+button, a.btn {
+  background-color: #bfa85c;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+button:hover, a.btn:hover {
+  background-color: #8f793a;
+}
+
+audio {
+  display: none;
+}
+#music-control {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #bfa85c;
+  color: white;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 1.5rem;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+<!-- 🎵 Música -->
+<audio id="bg-music" loop autoplay>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+<button id="music-control">⏸️</button>
+
+<!-- 🌸 Secciones -->
+<section id="portada">
+  <h1>Mis 15 Años</h1>
+  <h2>Naomy</h2>
+</section>
+
+<section id="frase">
+  <p>“La vida está hecha de momentos especiales... y este es uno de ellos que deseo compartir contigo.”</p>
+</section>
+
+<section id="presentacion">
+  <p>Con mucha ilusión, Naomy y su familia te invitan a celebrar una noche llena de magia, amor y alegría.</p>
+</section>
+
+<section id="conteo">
+  <h2>✨ Falta muy poco para celebrar ✨</h2>
+  <h3 id="countdown"></h3>
+</section>
+
+<section id="ubicacion">
+  <h2>📍 Lugar</h2>
+  <p>Gimnasio de Bali, Tucurrique</p>
+  <a class="btn" href="https://maps.app.goo.gl/iM5ZkTHTnUZg6kNe8?g_st=com.google.maps.preview.copy" target="_blank">Ver ubicación</a>
+</section>
+
+<section id="vestimenta">
+  <h2>👗 Código de vestimenta</h2>
+  <p>Formal. Color celeste reservado para la quinceañera.</p>
+</section>
+
+<section id="confirmacion">
+  <h2>💌 Confirmar asistencia</h2>
+  <a class="btn" href="https://wa.me/50660315955?text=Hola%20Naomy,%20confirmo%20mi%20asistencia%20a%20tus%2015%20años" target="_blank">Confirmar por WhatsApp</a>
+</section>
+
+<section id="obsequio">
+  <p>Tu presencia es el mejor regalo, pero si deseas tener un detalle, agradeceré un sobre con tu cariño.</p>
+</section>
+
+<section id="despedida">
+  <p>Con amor y alegría te espero para celebrar mis 15 años. 💙✨</p>
+</section>
+
+<!-- 💫 Scripts -->
+<script>
+// 🎵 Control de música
+const music = document.getElementById("bg-music");
+const control = document.getElementById("music-control");
+let playing = true;
+control.addEventListener("click", () => {
+  if (playing) {
+    music.pause();
+    control.textContent = "▶️";
+  } else {
+    music.play();
+    control.textContent = "⏸️";
+  }
+  playing = !playing;
+});
+
+// ⏰ Conteo regresivo
+const targetDate = new Date("December 13, 2025 17:00:00").getTime();
+const countdown = document.getElementById("countdown");
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const diff = targetDate - now;
+  if (diff <= 0) {
+    countdown.textContent = "¡Hoy es el gran día!";
+    return;
+  }
+  const days = Math.floor(diff / (1000*60*60*24));
+  const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+  const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+  countdown.textContent = `${days} días, ${hours} horas y ${minutes} minutos`;
+}, 60000);
+</script>
+</body>
+</html>
